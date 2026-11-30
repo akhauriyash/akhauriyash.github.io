@@ -45,8 +45,8 @@
 
       <!-- Text -->
       <h1>Hi, I'm Yash!</h1>
-      <p>I'm a Senior Research Scientist. I earned my Ph.D. in Electrical &amp; Computer Engineering from Cornell University, advised by Mohamed S. Abdelfattah.</p>
       <p>My research focuses on scaling LLMs with O(T) parameters and universal numerical prediction.</p>
+      <p>I earned my Ph.D. in Electrical &amp; Computer Engineering from Cornell University, advised by Mohamed S. Abdelfattah.</p>
       <p>Feel free to reach out if you'd like to chat AI, hardware-software co-design, or cool research ideas!</p>
 
 
@@ -104,6 +104,15 @@
 
       <div class="paper">
         <h3>Efficient Attention and Memory</h3>
+        <a href="Attamba_Test_Train.png" aria-label="View the Attamba attention figure at full size">
+          <img
+            src="Attamba_Test_Train.png"
+            alt="Attamba combines tokens compressed by state-space models with sliding-window attention, producing sparse attention masks for training and inference."
+            class="paper-art"
+            loading="lazy"
+          />
+        </a>
+        <p><small>Attamba combines compressed token history with attention over recent tokens. Click the figure to view it at full size.</small></p>
         <p>
           Long contexts make attention expensive, but only a small subset of past tokens may matter for the next step.
           <a href="https://arxiv.org/abs/2503.07518">TokenButler</a> learns to predict which tokens matter for the current query, selecting them at fine granularity while preserving the full KV cache.
