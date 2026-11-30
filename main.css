@@ -20,7 +20,9 @@ a:focus-visible { outline: 2px solid #1756a9; outline-offset: 4px; }
 }
 h1 { margin: 0 0 18px; font-size: 30px; line-height: 1.2; font-weight: 500; }
 .intro p { margin: 0 0 12px; }
-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: 15px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; }
+nav a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #222; font-size: 24px; line-height: 1; }
+nav a:hover { color: #1756a9; text-decoration: none; }
 .avatar {
   display: block;
   width: 160px;
