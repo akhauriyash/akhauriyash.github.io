@@ -86,3 +86,7 @@ a:hover {
 .paper p {                      /* caption */
   margin: 0;
 }
+
+.paper p + p {
+  margin-top: 1rem;
+}

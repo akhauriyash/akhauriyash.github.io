@@ -45,9 +45,8 @@
 
       <!-- Text -->
       <h1>Hi, I'm Yash!</h1>
-      <p>I'm a Ph.D. candidate in Electrical & Computer Engineering at Cornell, advised by Mohamed S. Abdelfattah and a Student Researcher at Google Research.</p>
-      <p>I work on RL4E (teaching language models to make themselves more efficient).</p>
-      <!-- <p>I work on RL4E (teaching language models to make themselves more efficient), and universal regression.</p> -->
+      <p>I'm a Senior Research Scientist. I earned my Ph.D. in Electrical &amp; Computer Engineering from Cornell University, advised by Mohamed S. Abdelfattah.</p>
+      <p>My research focuses on scaling LLMs with O(T) parameters and universal numerical prediction.</p>
       <p>Feel free to reach out if you'd like to chat AI, hardware-software co-design, or cool research ideas!</p>
 
 
@@ -71,27 +70,50 @@
     <section id="research">
       <h2>Research Directions</h2>
       <div class="paper">
-         <h3>Universal Regression</h3>
+        <h3>Universal Numerical Prediction</h3>
         <img
           src="teaser_rlm.fig.gif"
           alt="Performance Prediction for Large Systems graphic"
           class="paper-art"
         />
         <p>
-          We found that you can use language models to perform regression directly on unstructured text data, like system logs, to predict numerical outcomes. To give a sense of scale, the regressors can nearly perfectly capture the behavior of a cell of servers, sometimes as large as a building!
-          The cool part is that instead of just predicting a single number, the model learns to output the full probability distribution. This means it can capture complex or even multi-modal shapes in the data, reflecting the true range of possible outcomes.
+          Can a language model predict numerical outcomes directly from text? In <a href="https://arxiv.org/abs/2506.21718">Performance Prediction for Large Systems</a>, we use system logs to predict performance and capture uncertainty as a distribution over possible outcomes.
+          The goal is a general approach to numerical prediction that can work across tasks without designing a new set of features for each one.
+        </p>
+        <p>
+          Our <a href="https://arxiv.org/abs/2509.26476">Regression Language Models for Code</a> (ICML 2026) extend this idea to programs: a single model predicts memory use, Triton GPU kernel latency, and the accuracy and speed of neural networks directly from their textual representations.
         </p>
       </div>
       <div class="paper">
-        <h3>RL4E: Reinforcement Learning for Efficiency</h3>
+        <h3>RL4E: Self-Optimizing Language Models</h3>
         <img
-          src="SplitReason.png"
-          alt="SplitReason graphic"
+          src="SOLMainFig.png"
+          alt="SOL uses a learned policy to allocate attention sparsity, MLP pruning, and activation precision at each token."
           class="paper-art"
         />
         <p>
-          We teach a small model when to 'call' a larger language model for decode on hard reasoning tasks. This is just a demo, but the broader goal is to 'teach models' to make themselves more efficient, by deciding when to use local attention, quantization, sparsity based on what they are thinking about. 
-          SplitReason uses a special token to call a larger model, in the same way, we can get creative and make more special tokens, such that the model can control its own generation.
+          Not every token needs the same amount of computation. In <a href="https://arxiv.org/abs/2605.10875">Compute Where It Counts: Self-Optimizing Language Models</a> (ICML 2026), we train a lightweight policy with reinforcement learning to decide how much computation to spend at each decoding step.
+          The policy reads the LLM's hidden state and controls attention sparsity, MLP pruning, and activation precision while keeping the base model's weights frozen. SOL achieves better model quality at matched budgets than uniform allocation in our experiments.
+        </p>
+        <p>
+          This is the idea behind RL4E: teaching language models to make themselves more efficient.
+          Our earlier <a href="https://arxiv.org/abs/2504.16379">SplitReason</a> work explored when a small reasoning model should ask a larger model for help.
+          <a href="https://github.com/akhauriyash/SOL">SOL code</a>.
+        </p>
+      </div>
+
+      <div class="paper">
+        <h3>Efficient Attention and Memory</h3>
+        <p>
+          Long contexts make attention expensive, but only a small subset of past tokens may matter for the next step.
+          <a href="https://arxiv.org/abs/2503.07518">TokenButler</a> learns to predict which tokens matter for the current query, selecting them at fine granularity while preserving the full KV cache.
+          This lets the model retrieve relevant history as its needs change, without permanently discarding tokens.
+          <a href="https://github.com/abdelfattah-lab/TokenButler">TokenButler code</a>.
+        </p>
+        <p>
+          <a href="https://arxiv.org/abs/2411.17685">Attamba</a> takes an architectural approach: state-space models compress chunks of tokens, and attention operates over the resulting representations.
+          The chunk size provides a way to trade memory and attention cost against model quality.
+          Together, these projects explore how to make long-context language models more efficient through learned selection and compression.
         </p>
       </div>
 
